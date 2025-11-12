@@ -119,48 +119,6 @@
             key-positions = <30 33>;
             timeout-ms = <500>;
         };
-        // LEFT, DOWN, UP, RIGHT combo keys on left hand bottom row
-        combo_left_1 {
-            bindings = <&kp LEFT>;
-            key-positions = <20 21>;
-            timeout-ms = <150>;
-        };
-        combo_down_1 {
-            bindings = <&kp DOWN>;
-            key-positions = <21 22>;
-            timeout-ms = <150>;
-        };
-        combo_up_1 {
-            bindings = <&kp UP>;
-            key-positions = <22 23>;
-            timeout-ms = <150>;
-        };
-        combo_right_1 {
-            bindings = <&kp RIGHT>;
-            key-positions = <23 24>;
-            timeout-ms = <150>;
-        };
-        // LEFT, DOWN, UP, RIGHT combo keys on right hand bottom row
-        combo_left_2 {
-            bindings = <&kp LEFT>;
-            key-positions = <25 26>;
-            timeout-ms = <150>;
-        };
-        combo_down_2 {
-            bindings = <&kp DOWN>;
-            key-positions = <26 27>;
-            timeout-ms = <150>;
-        };
-        combo_up_2 {
-            bindings = <&kp UP>;
-            key-positions = <27 28>;
-            timeout-ms = <150>;
-        };
-        combo_right_2 {
-            bindings = <&kp RIGHT>;
-            key-positions = <28 29>;
-            timeout-ms = <150>;
-        };
     };
 
     keymap {
