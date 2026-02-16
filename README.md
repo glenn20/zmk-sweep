@@ -65,9 +65,9 @@
 #### NAV layer
 
 - `NAV` layer key on left and main `NAV` keys on right side:
-  - `WORD   BSPC-WORD   BSPC    DEL    DEL-WORD`
-  - `LEFT     DOWN       UP    RIGHT    HOME`
-  - `LWORD    PGDN      PGUP   RWORD    END`
+  - `BSPC-WORD BSPC    DEL    DEL-WORD SELECT_WORD`
+  - `LEFT      DOWN    UP     RIGHT    NAVPREV`
+  - `HOME      PGDN    PGUP   END      NAVNEXT`
 - Experimented with a lot of layouts for navigation keys
 - Right hand top row includes `DEL`, `DEL-WORD` and `BSPC-WORD`
 - Left hand side:
@@ -77,9 +77,9 @@
 #### NUM layer
 
 - Num-pad like arrangement on left hand
-  - `/ 7 8 9 -` --- `WORD BSPC-WORD BSPC  DEL  DEL-WORD`
-  - `* 4 5 6 +` --- `----   SFT     CTL   ALT    GUI`
-  - `0 1 2 3 .` --- `SPC     _       ,     .     ESC`
+  - `/ 7 8 9 -` --- `BSPC-WORD BSPC  DEL  DEL-WORD SELECT_WORD(C-d)`
+  - `* 4 5 6 +` --- `SPC       SFT   CTL  ALT      GUI`
+  - `0 1 2 3 .` --- `=         _     ,    .        ESC`
     - `TAB ENTER` - `SPC BSPC`
   - includes `*`, `/`, `+`, `-` keys
 - Right side includes `_` and `,` for typing numbers
@@ -92,7 +92,7 @@
   - `f12 f7 f8 f9  PRINT` --- `SLEEP  VOL-  MUTE  VOL+  POWER`
   - `f11 f4 f5 f6 INSERT` --- `----   SFT   CTL   ALT   GUI`
   - `f10 f1 f2 f3  -----` --- `----   ---   ---   ---   ---`
-    - `NAV BASE` - `SPC BSPC`
+    - `NAVLOCK BASE` - `SPC BSPC`
 - includes media volume and pc power control keys on right side
 
 #### SETTINGS layer
@@ -102,7 +102,7 @@
   - `USB BLE bt4 --- BTCLR` --- `----- Left-CLK Mid-CLK Right-CLK  ESC`
   - `GUI ALT CTL SFT RESET` --- `RESET  M-LEFT    M-UP    M-RIGHT  SCRL-UP`
   - `bt0 bt1 bt2 bt3 FLASH` --- `FLASH   BACK    M-DOWN   FORWD    SCRL-DN`
-    - `--- ---` - `BASE NUM`
+    - `--- ---` - `BASE NUMLOCK`
   - Bluetooth profile numbers on corresponding number layer keys
 - Mouse navigation keys on right hand (and **reset**, **reflash**):
   - top row: mouse button clicks
