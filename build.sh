@@ -170,7 +170,6 @@ build_firmware_in_devcontainer() {
         done
         popd
     fi
-    chown -R $(stat -c %u:%g .) .west app/build  # Set ownership of build files
 }
 
 # Save a copy of the built firmware files to the $FIRMWARE directory, eg:
@@ -245,6 +244,12 @@ flash_device_wait() {
 
 if [ -d "$WORKSPACE" ]; then
     # The script is running in the devcontainer: just run the firmware build
+    cleanup() {
+        log "Resetting ownership of '$WORKSPACE' files..."
+        chown -R $(stat -c %u:%g "$WORKSPACE") "$WORKSPACE"  # Set ownership of build files
+    }
+    trap cleanup EXIT  # Run the cleanup function on script exit
+
     build_firmware_in_devcontainer
 else
     # The script is running on the host computer to setup the build
@@ -270,4 +275,6 @@ else
     save_firmware_files
 
     [ "$flash" = "yes" ] && flash_device_wait
+
+    exit 0
 fi
