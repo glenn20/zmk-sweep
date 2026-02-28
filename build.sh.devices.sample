@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# Map device usb serial numbers reported by lsusb to "shield mcu" pairs, eg:
+# "cradio_left nice_nano_v2" and "cradio_right nice_nano_v2". The script will
+# use these pairs to determine which firmware to build for each device.
+# The device serial numbers are available when the device is connected by
+# usb and in bootloader mode by running "lsusb -v" or "udevadm info" on
+# the device, eg:
+#   udevadm info --name=/dev/sda | grep SERIAL
+
+DEVICES=( \
+    [Adafruit_nRF_UF2_XXXXXXXXXXXXXXXX-0:0]="cradio_left nice_nano" \
+    [Adafruit_nRF_UF2_XXXXXXXXXXXXXXXX-0:0]="cradio_right nice_nano" \
+)
+
+# Use "main" for the latest code, or a specific tag/branch for a stable version
+ZMKBRANCH=v0.3-branch
