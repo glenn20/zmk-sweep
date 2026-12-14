@@ -140,13 +140,6 @@ install_zmk_devcontainer() {
     log "git clone -b '$ZMKBRANCH' '$ZMKREPO' '$ZMKDIR'"
     git clone -b "$ZMKBRANCH" "$ZMKREPO" "$ZMKDIR"
 
-    # Add the remoteUser property to the devcontainer.json file if it doesn't exist
-    # This prevents vscode from running the devcontainer as root and creating files
-    # owned by root on the host system.
-    if ! grep -q "remoteUser" "$ZMKDIR/.devcontainer/devcontainer.json"; then
-        sed -i "2i  \"remoteUser\": \"$UID\"," "$ZMKDIR/.devcontainer/devcontainer.json"
-    fi
-
     # Create the zmk-config docker volume (will delete first if it already exists)
     create_docker_volume $VOLUME $CONFIGDIR
 

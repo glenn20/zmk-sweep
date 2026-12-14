@@ -44,6 +44,19 @@
 };
 
 / {
+    macros {
+        email: email {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <10>;
+            bindings = <&macro_tap
+                &kp G &kp L &kp E &kp N &kp N &kp DOT &kp M &kp O &kp L &kp O &kp N &kp E &kp Y
+                &kp AT &kp G &kp M &kp A &kp I &kp L &kp DOT &kp C &kp O &kp M
+            >;
+        };
+    };
+
     behaviors {
         // See https://github.com/urob/zmk-config#timeless-homerow-mods
         hml: hml {  // Left side Home Row Modifiers
@@ -80,11 +93,11 @@
             bindings = <&lt NUM BSPC>, <&kp DEL>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
-        SYM_ENTER_ESC: SYM_ENTER_ESC { // hold: SYM layer, tap: ENTER, Shift-tap: ESC
+        SYM_ENTER_TAB: SYM_ENTER_TAB { // hold: SYM layer, tap: ENTER, Shift-tap: TAB
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            bindings = <&lt SYM ENTER>, <&kp ESC>;
-            mods = <(MOD_RSFT)>;
+            bindings = <&lt SYM ENTER>, <&kp TAB>;
+            mods = <(MOD_LSFT)>;
         };
         right_: right_ { // ALT+RIGHTARROW is indent (ctrl-])
             compatible = "zmk,behavior-mod-morph";
@@ -113,12 +126,6 @@
             key-positions = <32 33>;
             timeout-ms = <500>;
         };
-        // Both outer thumb keys - return to BASE layer
-        combo_outer_thumbs {
-            bindings = <&to BASE>;
-            key-positions = <30 33>;
-            timeout-ms = <500>;
-        };
     };
 
     keymap {
@@ -133,47 +140,47 @@
             &kp Q       &kp W       &kp E       &kp R       &kp T           &kp Y       &kp U       &kp I       &kp O       &kp P
             HL( A,          S,          D,          F)      &kp G           &kp H       HR( J,          K,          L,          SEMI)
             &kp Z       &kp X       &kp C       &kp V       &kp B           &kp N       &kp M       &kp COMMA   &kp DOT     &kp FSLH
-                                        &lt NAV TAB &SYM_ENTER_ESC          &mt RSHIFT SPACE &NUM_BSPC_DEL
+                                        &lt NAV ESC &SYM_ENTER_TAB          &mt LSHIFT SPACE &lt NUM BSPC
             >;
         };
         sym_layer { // Symbols
             bindings = <
             &kp EXCL    &kp AT      &kp HASH    &kp DLLR    &kp PRCNT       &kp CARET   &kp AMPS    &kp ASTRK   &kp LPAR    &kp RPAR
             HL( GRAVE,      LT,         QMARK,      SEMI)   &kp SQT         &kp PIPE    HR( MINUS,      PLUS,       LBKT,       RBKT)
-            &kp TILDE   &kp GT      &kp EXCL    &kp COLON   &kp DQT         &kp BSLH    &kp UNDER   &kp EQUAL   &kp LBRC    &kp RBRC
-                                                &kp TAB     &kp ENTER       &kp SPACE   &BSPC_DEL
+            &kp TILDE   &kp GT      &kp TILDE   &kp COLON   &kp DQT         &kp BSLH    &kp UNDER   &kp EQUAL   &kp LBRC    &kp RBRC
+                                                &kp ESC     &none           &kp SPACE   &kp BSPC
             >;
         };
-        nav_layer { // Navigation RIGHT_HJKL
+        nav_layer { // Navigation keys on the right side
             bindings = <
             &kp ESC     &kp LC(BSPC)&kp BSPC    &kp DEL     &kp LC(DEL)     &kp LC(BSPC)&kp BSPC    &kp DEL     &kp LC(DEL) &kp LC(D)
             &kp LGUI    &kp LALT    &kp LCTRL   &kp LSHFT   &caps_word      &left_      &kp DOWN    &kp UP      &right_     &kp NAVPREV
             &kp LC(Z)   &kp LC(X)   &kp LC(C)   &kp LC(V)   &kp LC(Y)       &kp HOME    &kp PG_DN   &kp PG_UP   &kp END     &kp NAVNEXT
-                                                &kp TAB     &kp ENTER       &kp SPACE   &BSPC_DEL
+                                                &kp ESC     &kp ENTER       &kp SPACE   &kp DEL
             >;
         };
-        num_layer { // Numbers
+        num_layer { // Numbers on left side
             bindings = <
             &kp FSLH    &kp N7      &kp N8      &kp N9      &kp MINUS       &kp LC(BSPC)&kp BSPC    &kp DEL     &kp LC(DEL) &kp LC(D)
             &kp ASTRK   &kp N4      &kp N5      &kp N6      &kp PLUS        &kp SPACE   &kp RSHFT   &kp RCTRL   &kp RALT    &kp RGUI
-            &kp N0      &kp N1      &kp N2      &kp N3      &kp DOT         &kp EQUAL   &kp UNDER   &kp COMMA   &kp DOT     &kp ESC
-                                                &kp TAB     &kp ENTER       &kp SPACE   &BSPC_DEL
+            &kp N0      &kp N1      &kp N2      &kp N3      &kp DOT         &kp EQUAL   &kp UNDER   &kp COMMA   &kp DOT     &kp TAB
+                                                &kp ESC     &kp ENTER       &kp SPACE   &kp BSPC
             >;
         };
-        fun_layer { // Function keys and media
+        fun_layer { // Function keys on left and media control on right
             bindings = <
-            &kp F12     &kp F7      &kp F8      &kp F9      &kp PSCRN       &kp C_SLEEP &kp C_VOL_DN &kp C_MUTE  &kp C_VOL_UP &kp C_PWR
+            &kp F12     &kp F7      &kp F8      &kp F9      &kp PSCRN       &kp C_MUTE  &kp C_VOL_DN &kp C_VOL_UP &kp C_BRI_DN &kp C_BRI_UP
             &kp F11     &kp F4      &kp F5      &kp F6      &kp INSERT      &none       &kp RSHFT   &kp RCTRL   &kp RALT    &kp RGUI
-            &kp F10     &kp F1      &kp F2      &kp F3      &none           &none       &none       &none       &none       &none
-                                                &to NAV     &to BASE        &kp SPACE   &BSPC_DEL
+            &kp F10     &kp F1      &kp F2      &kp F3      &email          &none       &kp C_PREV  &kp C_PP    &kp C_NEXT  &kp C_SLEEP
+                                                &to NAV     &to BASE        &none       &none
             >;
         };
-        settings_layer { // Used to change the keyboard's settings and mouse control.
+        settings_layer { // Change the keyboard's settings on the left side and mouse control on the right side.
             bindings = <
             &bt BT_SEL 4 &bt BT_CLR   &out OUT_BLE &out OUT_USB &sys_reset      &sys_reset     &mkp LCLK      &mkp MCLK      &mkp RCLK       &kp  ESC
             &kp LGUI     &kp LALT     &kp LCTRL    &kp LSHFT    &none           &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP   &mmv MOVE_RIGHT &msc SCRL_UP
             &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bootloader     &bootloader    &mkp MB4       &none          &mkp MB5        &msc SCRL_DOWN
-                                                   &kp TAB      &kp ENTER       &to BASE    &to NUM
+                                                   &none        &none           &to BASE    &to NUM
             >;
         };
     };
